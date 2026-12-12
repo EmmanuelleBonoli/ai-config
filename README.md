@@ -9,8 +9,8 @@ ne refais que le branchement.
 | Chemin | Rôle |
 |---|---|
 | `AGENTS.md` | Point d'entrée : profil, stacks, conventions, comportement attendu |
-| `rules/git-conventions.md` | Conventional Commits, branches, workflow de commit |
-| `rules/workflow-developpement.md` | Workflow Trello → plan → code → commit |
+| `rules/git-conventions.md` | Conventional Commits, branches, relecture obligatoire, workflow de commit |
+| `rules/workflow-developpement.md` | Workflow ticket (Trello ou `.scratch/`) → plan → code → relecture → commit |
 | `tooling/hooks/guard-commands.js` | Bloque `git push`, `sed -i` et l'attribution IA (règles passées en arguments) |
 
 Tests des hooks : `node --test tooling/hooks/guard-commands.test.js`

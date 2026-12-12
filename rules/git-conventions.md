@@ -42,7 +42,8 @@ docker, env, deps
 ### Règles strictes
 - Description en **minuscules**, en français, sans point final
 - Maximum **72 caractères** sur la première ligne
-- Un commit = **une seule chose** — pas de "fix bug + refactor + add feature"
+- Un ticket = **un seul commit** (code + tests ensemble)
+- Hors ticket, un commit = **une seule chose** — pas de "fix bug + refactor + add feature"
 - Si le commit corrige un ticket Trello, ajouter en footer : `Refs: TRELLO-[id]`
 
 ---
@@ -60,7 +61,8 @@ main          ← production, toujours stable et déployable
 ### Règles de branches
 - `main` : **jamais de push direct** — toujours via merge depuis `develop`
 - `develop` : branche de travail du quotidien
-- Nommer les branches en `kebab-case` : `feat/authentification-google`
+- Un ticket = une branche, créée depuis `develop` avant tout commit (jamais de commit de ticket directement sur `develop`)
+- Nommer les branches en anglais, en `kebab-case` : `feat/google-authentication`
 - Supprimer les branches après merge : garder le repo propre
 - Une branche de `release` par version soumise sur les stores (mobile)
 
@@ -89,13 +91,26 @@ git push origin v1.2.0
 Quand je dis "prépare les commits", l'agent doit :
 
 1. **Analyser** les fichiers modifiés (`git diff --staged` ou `git status`)
-2. **Regrouper** les modifications par logique métier (pas par fichier)
-3. **Proposer** un ou plusieurs commits avec messages Conventional Commits
-4. **Attendre ma validation** avant d'exécuter
-5. **Exécuter** les commits dans l'ordre proposé
-6. **Confirmer** avec le résumé de ce qui a été commité
+2. **Relire** le code (voir « Relecture avant commit » ci-dessous) et corriger ce que je valide
+3. **Regrouper** les modifications par logique métier (pas par fichier)
+4. **Proposer** les commits avec messages Conventional Commits (un seul s'il s'agit d'un ticket)
+5. **Attendre ma validation** avant d'exécuter
+6. **Exécuter** les commits dans l'ordre proposé
+7. **Confirmer** avec le résumé de ce qui a été commité
 
-### Exemple de proposition attendue
+### Relecture avant commit (obligatoire)
+
+**Rien n'est commité tant qu'une relecture n'a pas été faite**, y compris en workflow allégé.
+
+- Outil actuel : le skill `code-review` (mattpocock) ; il pourra être remplacé par un skill perso. Sans cet outil, faire une relecture équivalente à la main.
+- La relecture couvre deux axes :
+  - **Règles** : le code respecte-t-il les conventions de ce fichier, d'`AGENTS.md` et du projet (identifiants en anglais, commentaires en français, tests, gestion d'erreur…) ?
+  - **Ticket** : le code fait-il ce que demande le ticket, ni plus ni moins ?
+- Classer les constats par gravité : **Critique** (bug, faille, perte de données — bloque le commit), **Important** (à corriger), **Suggestion** (amélioration facultative).
+- Vérifier aussi la sécurité : aucun secret en dur ni commité, entrées externes validées, pas d'injection (SQL, commande, HTML).
+- Présenter les constats, corriger ceux que je valide, puis seulement proposer le commit.
+
+### Exemple de proposition attendue (hors ticket, plusieurs changements indépendants)
 ```
 📦 Je propose les commits suivants :
 

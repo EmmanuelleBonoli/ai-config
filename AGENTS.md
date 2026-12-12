@@ -23,6 +23,8 @@
 ## Conventions universelles
 
 ### Nommage
+- **Tout identifiant de code est en anglais** : fonctions, méthodes, variables, paramètres, classes, fichiers, y compris les helpers et variables de test. Seuls les commentaires, les descriptions de tests et les messages de commit sont en français
+- Ne jamais imiter un identifiant français déjà présent : le signaler et proposer de le renommer
 - Variables et fonctions : `camelCase`
 - Classes, composants, widgets : `PascalCase`
 - Constantes globales : `SCREAMING_SNAKE_CASE`
@@ -59,21 +61,31 @@
 2. Ne modifier QUE ce qui est demandé
 3. Ne pas refactorer le reste sans demande explicite
 4. Signaler si la modification impacte d'autres fichiers
+5. Ne jamais refactorer et ajouter une fonctionnalité dans le même changement
+6. Renommage : chercher l'ancien nom dans tout le dépôt (scripts, mocks, données de test, docs, config), pas seulement dans le code source
+
+### Debug
+Démarche : reproduire → isoler → tracer → identifier la cause → corriger → vérifier. Ne pas corriger un symptôme sans avoir trouvé la cause.
 
 ### Git & versioning (voir règle dédiée : @rules/git-conventions.md)
-- Conventional Commits en français, 72 car. max, un commit = une seule chose
-- Branches : `main` (prod) → `develop` → `feat/` ou `fix/`
+- Conventional Commits en français, 72 car. max
+- Un ticket = une branche (créée depuis la branche de travail) et un seul commit (code + tests) ; hors ticket, un commit = une seule chose
+- Branches : `main` (prod) → `develop` → `feat/` ou `fix/`, noms en anglais kebab-case
 - Jamais de push direct sur `main`
 - `git add -p` pour ajouter de façon sélective
+- **Rien n'est commité sans relecture du code** (voir « Relecture avant commit » dans la règle dédiée)
 
 ### Workflow de développement (voir règle dédiée : @rules/workflow-developpement.md)
+- Un ticket vient de Trello ou d'un fichier local `.scratch/<sujet>/issues/` à la racine du projet
 - Toujours passer par la phase de planification avant de coder
 - Proposer un plan détaillé et attendre ma validation
 - Découper l'implémentation en étapes validables
-- Proposer les commits avec messages Conventional Commits
-- Mettre à jour Trello en fin de tâche
+- Proposer le commit avec un message Conventional Commits
+- Relire le code avant de proposer le commit
+- Mettre à jour le ticket (carte Trello ou fichier local) en fin de tâche
 
 ### Tests
 - Toujours proposer les tests avec le code de production
 - Pattern AAA (Arrange / Act / Assert) systématiquement
-- Nommer les tests en français : `doit_retourner_erreur_si_email_invalide()`
+- Bug : écrire d'abord un test qui le reproduit (et échoue), puis corriger
+- Décrire les tests en français dans la chaîne de description : `test('doit retourner erreur si email invalide', ...)`. Quand le langage nomme le test par une méthode (JUnit), méthode en anglais et `@DisplayName("doit …")` en français

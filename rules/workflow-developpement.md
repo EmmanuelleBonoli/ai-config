@@ -1,24 +1,36 @@
-# Règles — Workflow Planification (Trello → Code → Commit)
+# Règles — Workflow Planification (Ticket → Code → Relecture → Commit)
 
 ## Principe fondamental
-**Jamais une ligne de code sans plan validé.**
+**Jamais une ligne de code sans plan validé. Jamais un commit sans relecture.**
 Ce workflow s'applique à toute tâche de complexité moyenne ou haute.
 Pour une correction triviale (typo, renommage), le workflow allégé suffit.
 
 ---
 
-## Phase 0 — Lecture de la tâche Trello
+## Sources de tickets
 
-Quand je dis "travaillons sur la carte [nom]" ou "lis ma tâche Trello", l'agent doit :
+Un ticket vient de l'une de ces deux sources :
 
-1. Lire la carte (titre, description, checklists, commentaires) via l'accès Trello de l'agent ; à défaut, me demander de la coller
+- **Carte Trello** : lue via l'accès Trello de l'agent ; à défaut, me demander de la coller.
+- **Ticket local** : fichier Markdown à la racine du projet, dans
+  `.scratch/<sujet>/issues/NN-titre.md` (dossier ignoré par git). Un sous-dossier
+  par sujet (audit, initiative…), tickets numérotés dans l'ordre de dépendance.
+  Les documents d'accompagnement (spec, propositions) restent dans `.scratch/<sujet>/`.
+
+---
+
+## Phase 0 — Lecture du ticket
+
+Quand je dis "travaillons sur la carte [nom]", "lis ma tâche Trello" ou "travaillons sur le ticket [numéro]", l'agent doit :
+
+1. Lire le ticket en entier : carte Trello (titre, description, checklists, commentaires) ou fichier local (et les documents de son sujet qu'il référence)
 2. Identifier les **zones d'ombre** — informations manquantes ou ambiguës
 3. Poser ses questions de clarification **avant** de planifier
 4. Ne pas supposer ce qui n'est pas écrit
 
 ### Template de questions de clarification
 ```
-🔍 J'ai lu la carte "[titre]". Avant de planifier, j'ai besoin de précisions :
+🔍 J'ai lu le ticket "[titre]". Avant de planifier, j'ai besoin de précisions :
 
 1. [Question sur le comportement attendu]
 2. [Question sur les cas limites]
@@ -62,10 +74,9 @@ Après clarification, l'agent génère un plan structuré et attend ma validatio
 - [Risque 1 — impact + mitigation]
 - [Risque 2 — impact + mitigation]
 
-## Commits prévus
-1. `feat(scope): description` → étapes 1-2
-2. `test(scope): description` → étape 3
-...
+## Branche et commit prévus
+- Branche : `feat/english-name` (depuis la branche de travail)
+- Commit unique : `feat(scope): description` (code + tests)
 
 ---
 ✅ Je valide ce plan et on démarre l'étape 1 ?
@@ -127,21 +138,35 @@ Après l'implémentation complète :
 
 ---
 
-## Phase 4 — Commits
+## Phase 4 — Relecture
 
-Après validation de l'implémentation et des tests :
+**Obligatoire avant tout commit**, détail dans `git-conventions.md` (« Relecture avant commit ») :
 
-1. Analyser tous les fichiers modifiés
-2. Regrouper par logique (pas par type de fichier)
-3. Proposer les commits avec messages Conventional Commits
-4. Attendre ma validation
-5. Exécuter dans l'ordre
+1. Relire tout le code modifié : respect des règles, conformité au ticket
+2. Présenter les constats
+3. Corriger ceux que je valide, relancer les tests si le code a changé
 
 ---
 
-## Phase 5 — Clôture Trello
+## Phase 5 — Commit
 
-Après les commits :
+Après la relecture :
+
+1. Vérifier qu'on est sur la branche du ticket (sinon la créer depuis la branche de travail)
+2. Analyser tous les fichiers modifiés
+3. Proposer **un seul commit** pour le ticket (code + tests), message Conventional Commits
+4. Attendre ma validation
+5. Exécuter
+
+---
+
+## Phase 6 — Clôture du ticket
+
+Après le commit.
+
+**Ticket local** : proposer de noter dans le fichier du ticket son statut (fait, branche, hash du commit) et les décisions prises en cours de route.
+
+**Carte Trello** :
 
 ```
 📋 Mise à jour Trello :
@@ -150,7 +175,7 @@ Après les commits :
 
 Commentaire proposé :
 "✅ Implémenté dans [branche] — [date]
-Commits : [liste des commits avec hash court]
+Commit : [hash court + message]
 Notes : [points importants à retenir]"
 
 → Je mets à jour Trello ?
@@ -165,11 +190,12 @@ Pour les corrections triviales (bug mineur, typo, renommage, petite config) :
 ```
 1. Je confirme ce que je vais faire en 1 phrase
 2. Je le fais
-3. Je propose le commit
-4. Tu valides
+3. Je relis le changement
+4. Je propose le commit
+5. Tu valides
 ```
 
-Pas de plan complet, pas de découpage en étapes — aller droit au but.
+Pas de plan complet, pas de découpage en étapes — aller droit au but. La relecture reste obligatoire.
 
 ---
 
@@ -177,10 +203,11 @@ Pas de plan complet, pas de découpage en étapes — aller droit au but.
 
 | Ce que je dis | Ce que fait l'agent |
 |---|---|
-| "Lis ma carte Trello [nom]" | Phase 0 — lecture + questions |
+| "Lis ma carte Trello [nom]" / "Travaillons sur le ticket [numéro]" | Phase 0 — lecture + questions |
 | "Planifie [description]" | Phase 1 — plan complet |
 | "C'est bon, on démarre" | Phase 2 — implémentation étape 1 |
 | "Étape suivante" | Phase 2 — étape suivante |
-| "Prépare les commits" | Phase 4 — proposition commits |
-| "Ferme la carte Trello" | Phase 5 — mise à jour Trello |
-| "Workflow complet sur [tâche]" | Phases 0 à 5 enchaînées avec validations |
+| "Relis le code" | Phase 4 — relecture |
+| "Prépare les commits" | Phases 4 et 5 — relecture (si pas encore faite) puis proposition du commit |
+| "Ferme la carte Trello" / "Ferme le ticket" | Phase 6 — mise à jour du ticket |
+| "Workflow complet sur [tâche]" | Phases 0 à 6 enchaînées avec validations |
