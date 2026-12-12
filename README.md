@@ -1,0 +1,53 @@
+# ai-config — socle commun pour les agents IA
+
+Règles de travail et hooks de garde partagés par tous mes projets, rédigés
+sans dépendre d'un outil d'IA. Si je change d'outil, je garde ce dépôt et je
+ne refais que le branchement.
+
+## Contenu
+
+| Chemin | Rôle |
+|---|---|
+| `AGENTS.md` | Point d'entrée : profil, stacks, conventions, comportement attendu |
+| `rules/git-conventions.md` | Conventional Commits, branches, workflow de commit |
+| `rules/workflow-developpement.md` | Workflow Trello → plan → code → commit |
+| `tooling/hooks/guard-commands.js` | Bloque `git push`, `sed -i` et l'attribution IA (règles passées en arguments) |
+
+Tests des hooks : `node --test tooling/hooks/guard-commands.test.js`
+
+Ce qui est propre à un projet reste dans le dépôt du projet (son `CLAUDE.md`
+ou `AGENTS.md`), pas ici.
+
+## Branchement
+
+Les outils ne lisent pas `AGENTS.md` au-dessus de la racine git d'un projet :
+chaque outil se branche via son fichier de configuration global.
+
+### Claude Code
+
+- `~/.claude/CLAUDE.md` importe le socle :
+  ```
+  @C:/Users/ebono/Desktop/CodePerso/ai-config/AGENTS.md
+  ```
+  Les `@rules/...` d'`AGENTS.md` sont résolus relativement à ce fichier.
+- Hooks `PreToolUse` (matcher `Bash|PowerShell`) :
+  - global, `~/.claude/settings.json` :
+    `node "C:/Users/ebono/Desktop/CodePerso/ai-config/tooling/hooks/guard-commands.js" no-ai-attribution`
+  - par projet, `.claude/settings.local.json` (ex. Word Riders) :
+    `... guard-commands.js no-push no-sed-inplace`
+- Vérifier après modification : nouvelle session, puis `/memory`.
+
+### Autres outils (non branchés pour l'instant)
+
+- **Codex** : `~/.codex/AGENTS.md` (lien symbolique ou copie de `AGENTS.md`).
+  Les `@rules/...` n'y sont pas importés automatiquement : y référencer les
+  fichiers ou les fusionner.
+- **Autres agents** : chercher leur fichier d'instructions global et y faire
+  pointer ce dépôt.
+
+## Ajouter une règle
+
+- Règle de travail : l'écrire dans `AGENTS.md` ou dans `rules/`, en parlant de
+  « l'agent », jamais d'un outil précis.
+- Garde automatique : ajouter une entrée dans `RULES` de `guard-commands.js`
+  et son cas de test, puis l'activer dans le fichier de réglages concerné.

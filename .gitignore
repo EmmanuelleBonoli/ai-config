@@ -1,0 +1,10 @@
+# IDE
+.idea/
+*.iml
+
+# Sauvegardes et fichiers temporaires
+*.bak
+*.tmp
+
+# Node
+node_modules/
