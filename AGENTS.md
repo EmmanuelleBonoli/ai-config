@@ -70,8 +70,9 @@ Démarche : reproduire → isoler → tracer → identifier la cause → corrige
 ### Git & versioning (voir règle dédiée : @rules/git-conventions.md)
 - Conventional Commits en français, 72 car. max
 - Un ticket = une branche (créée depuis la branche de travail) et un seul commit (code + tests) ; hors ticket, un commit = une seule chose
-- Branches : `main` (prod) → `develop` → `feat/` ou `fix/`, noms en anglais kebab-case
+- Branches : `main` (prod) → `staging` (optionnelle selon le projet) → `development` → `feat/` ou `fix/`, noms en anglais kebab-case
 - Jamais de push direct sur `main`
+- **Jamais d'attribution IA** (`Co-Authored-By`, « Generated with… ») dans un commit, un tag ou une PR
 - `git add -p` pour ajouter de façon sélective
 - **Rien n'est commité sans relecture du code** (voir « Relecture avant commit » dans la règle dédiée)
 
@@ -89,3 +90,9 @@ Démarche : reproduire → isoler → tracer → identifier la cause → corrige
 - Pattern AAA (Arrange / Act / Assert) systématiquement
 - Bug : écrire d'abord un test qui le reproduit (et échoue), puis corriger
 - Décrire les tests en français dans la chaîne de description : `test('doit retourner erreur si email invalide', ...)`. Quand le langage nomme le test par une méthode (JUnit), méthode en anglais et `@DisplayName("doit …")` en français
+
+### Évolution des règles (ce dépôt `ai-config`)
+- Ce dépôt (`C:/Users/ebono/Desktop/CodePerso/ai-config`) est la source unique des règles communes à tous mes projets
+- Si je formule une nouvelle préférence valable pour tous les projets, ou si une règle existante s'avère incomplète, contredite ou dépassée : **proposer de faire évoluer ai-config** (fichier concerné + texte proposé), puis, après ma validation, l'éditer et proposer le commit dans ce dépôt
+- Ne pas stocker une règle commune seulement dans la mémoire propre à un outil ou dans un projet : elle y serait perdue pour les autres projets et les autres outils
+- Ce qui est propre à un seul projet va dans le `CLAUDE.md`/`AGENTS.md` de ce projet, pas ici

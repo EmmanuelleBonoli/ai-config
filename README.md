@@ -12,6 +12,7 @@ ne refais que le branchement.
 | `rules/git-conventions.md` | Conventional Commits, branches, relecture obligatoire, workflow de commit |
 | `rules/workflow-developpement.md` | Workflow ticket (Trello ou `.scratch/`) → plan → code → relecture → commit |
 | `tooling/hooks/guard-commands.js` | Bloque `git push`, `sed -i` et l'attribution IA (règles passées en arguments) |
+| `tooling/claude/skills/` | Skills Claude Code : `/planifier` (ticket → plan), `/coder` (plan → code + tests), `/relire` (relecture Règles + Ticket), `/pr` (commit unique → PR) — spécifiques à Claude, rangés ici pour être versionnés |
 
 Tests des hooks : `node --test tooling/hooks/guard-commands.test.js`
 
@@ -35,6 +36,17 @@ chaque outil se branche via son fichier de configuration global.
     `node "C:/Users/ebono/Desktop/CodePerso/ai-config/tooling/hooks/guard-commands.js" no-ai-attribution`
   - par projet, `.claude/settings.local.json` (ex. Word Riders) :
     `... guard-commands.js no-push no-sed-inplace`
+- Skills : chaque dossier de `tooling/claude/skills/` est relié par une
+  jonction Windows dans `~/.claude/skills/` (pas besoin de droits admin). Une
+  jonction par skill, car `~/.claude/skills/` contient aussi des dossiers gérés
+  par Claude (`synced/`, `.trash/`) :
+  ```powershell
+  foreach ($s in 'planifier','relire','coder','pr') {
+    New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\$s" -Target "C:\Users\ebono\Desktop\CodePerso\ai-config\tooling\claude\skills\$s"
+  }
+  ```
+  Pour retirer une jonction sans toucher à la cible : `cmd /c rmdir <lien>`
+  (jamais `Remove-Item -Recurse`, qui peut vider la cible).
 - Vérifier après modification : nouvelle session, puis `/memory`.
 
 ### Autres outils (non branchés pour l'instant)
@@ -47,6 +59,8 @@ chaque outil se branche via son fichier de configuration global.
 
 ## Ajouter une règle
 
+- Les agents doivent proposer d'eux-mêmes une évolution de ce dépôt quand une
+  règle commune apparaît ou change (voir « Évolution des règles » dans `AGENTS.md`).
 - Règle de travail : l'écrire dans `AGENTS.md` ou dans `rules/`, en parlant de
   « l'agent », jamais d'un outil précis.
 - Garde automatique : ajouter une entrée dans `RULES` de `guard-commands.js`

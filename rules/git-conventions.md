@@ -51,33 +51,35 @@ docker, env, deps
 ## Stratégie de branches (solo, simple)
 
 ```
-main          ← production, toujours stable et déployable
-  └── develop ← branche de travail principale, intégration
-        ├── feat/nom-de-la-feature    ← une feature = une branche
-        ├── fix/description-du-bug    ← un bug = une branche
-        └── release/x.y.z            ← préparation livraison store
+main                  ← production, toujours stable et déployable
+  └── (staging)       ← optionnelle selon le projet : recette avant prod
+        └── development ← branche de travail principale, intégration
+              ├── feat/feature-name       ← une feature = une branche
+              ├── fix/bug-description     ← un bug = une branche
+              └── release/x.y.z           ← préparation livraison store
 ```
 
 ### Règles de branches
-- `main` : **jamais de push direct** — toujours via merge depuis `develop`
-- `develop` : branche de travail du quotidien
-- Un ticket = une branche, créée depuis `develop` avant tout commit (jamais de commit de ticket directement sur `develop`)
+- `main` : **jamais de push direct** — toujours via merge depuis `development` (ou depuis `staging` si le projet en a une)
+- `staging` : présente seulement dans certains projets (voir le `CLAUDE.md`/`AGENTS.md` du projet) ; reçoit `development` pour recette, puis part vers `main`
+- `development` : branche de travail du quotidien
+- Un ticket = une branche, créée depuis `development` avant tout commit (jamais de commit de ticket directement sur `development`)
 - Nommer les branches en anglais, en `kebab-case` : `feat/google-authentication`
 - Supprimer les branches après merge : garder le repo propre
 - Une branche de `release` par version soumise sur les stores (mobile)
 
 ### Commandes Git à utiliser (l'agent les propose automatiquement)
 ```bash
-# Créer une branche de feature depuis develop
-git checkout develop && git pull
-git checkout -b feat/nom-feature
+# Créer une branche de feature depuis development
+git checkout development && git pull
+git checkout -b feat/feature-name
 
 # Après implémentation et validation
-git add -p                          # Ajouter de façon sélective (patch mode)
+git add -p                            # Ajouter de façon sélective (patch mode)
 git commit -m "feat(scope): description"
-git checkout develop
-git merge feat/nom-feature --no-ff  # --no-ff pour conserver l'historique
-git branch -d feat/nom-feature
+git checkout development
+git merge feat/feature-name --no-ff   # --no-ff pour conserver l'historique
+git branch -d feat/feature-name
 
 # Tag pour une release mobile
 git tag -a v1.2.0 -m "release: version 1.2.0 — description"
@@ -102,7 +104,7 @@ Quand je dis "prépare les commits", l'agent doit :
 
 **Rien n'est commité tant qu'une relecture n'a pas été faite**, y compris en workflow allégé.
 
-- Outil actuel : le skill `code-review` (mattpocock) ; il pourra être remplacé par un skill perso. Sans cet outil, faire une relecture équivalente à la main.
+- Outil : le skill perso `relire` (Claude, `tooling/claude/skills/relire/`) ; alternative : `code-review` (mattpocock). Sans ces outils, faire une relecture équivalente à la main.
 - La relecture couvre deux axes :
   - **Règles** : le code respecte-t-il les conventions de ce fichier, d'`AGENTS.md` et du projet (identifiants en anglais, commentaires en français, tests, gestion d'erreur…) ?
   - **Ticket** : le code fait-il ce que demande le ticket, ni plus ni moins ?
