@@ -12,6 +12,7 @@ ne refais que le branchement.
 | `rules/git-conventions.md` | Conventional Commits, branches, relecture obligatoire, workflow de commit |
 | `rules/workflow-developpement.md` | Workflow ticket (Trello ou `.scratch/`) → plan → code → relecture → commit |
 | `rules/stacks/<techno>.md` | Règles propres à une techno (ex. `flutter.md`), importées seulement par les projets concernés pour ne pas tout charger partout |
+| `templates/CLAUDE.md` | Modèle de `CLAUDE.md`/`AGENTS.md` pour un nouveau projet (imports de stacks, `staging` oui/non, sections à remplir) |
 | `tooling/hooks/guard-commands.js` | Bloque `git push`, `sed -i` et l'attribution IA (règles passées en arguments) |
 | `tooling/claude/skills/` | Skills Claude Code : `/planifier` (ticket → plan), `/coder` (plan → code + tests), `/relire` (relecture Règles + Ticket), `/pr` (commit unique → PR) — spécifiques à Claude, rangés ici pour être versionnés |
 
@@ -33,10 +34,10 @@ chaque outil se branche via son fichier de configuration global.
   ```
   Les `@rules/...` d'`AGENTS.md` sont résolus relativement à ce fichier.
 - Hooks `PreToolUse` (matcher `Bash|PowerShell`) :
-  - global, `~/.claude/settings.json` :
-    `node "C:/Users/ebono/Desktop/CodePerso/ai-config/tooling/hooks/guard-commands.js" no-ai-attribution`
-  - par projet, `.claude/settings.local.json` (ex. Word Riders) :
-    `... guard-commands.js no-push no-sed-inplace`
+  - global, `~/.claude/settings.json` (les trois règles valent pour tous les projets) :
+    `node "C:/Users/ebono/Desktop/CodePerso/ai-config/tooling/hooks/guard-commands.js" no-ai-attribution no-push no-sed-inplace`
+  - une règle propre à un projet s'active dans son `.claude/settings.local.json`,
+    avec la même commande et seulement les règles en plus
 - Skills : chaque dossier de `tooling/claude/skills/` est relié par une
   jonction Windows dans `~/.claude/skills/` (pas besoin de droits admin). Une
   jonction par skill, car `~/.claude/skills/` contient aussi des dossiers gérés
@@ -57,6 +58,12 @@ chaque outil se branche via son fichier de configuration global.
   fichiers ou les fusionner.
 - **Autres agents** : chercher leur fichier d'instructions global et y faire
   pointer ce dépôt.
+
+## Nouveau projet
+
+Copier `templates/CLAUDE.md` à la racine du projet, garder les imports
+`rules/stacks/` de sa techno, indiquer s'il a une branche `staging`, puis
+remplir les sections.
 
 ## Ajouter une règle
 
