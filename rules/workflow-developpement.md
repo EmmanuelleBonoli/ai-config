@@ -201,13 +201,15 @@ Pas de plan complet, pas de découpage en étapes — aller droit au but. La rel
 
 ## Comment déclencher ce workflow
 
-| Ce que je dis | Ce que fait l'agent |
-|---|---|
-| "Lis ma carte Trello [nom]" / "Travaillons sur le ticket [numéro]" | Phase 0 — lecture + questions |
-| "Planifie [description]" | Phase 1 — plan complet |
-| "C'est bon, on démarre" | Phase 2 — implémentation étape 1 |
-| "Étape suivante" | Phase 2 — étape suivante |
-| "Relis le code" | Phase 4 — relecture |
-| "Prépare les commits" | Phases 4 et 5 — relecture (si pas encore faite) puis proposition du commit |
-| "Ferme la carte Trello" / "Ferme le ticket" | Phase 6 — mise à jour du ticket |
-| "Workflow complet sur [tâche]" | Phases 0 à 6 enchaînées avec validations |
+| Ce que je dis | Ce que fait l'agent | Skill Claude |
+|---|---|---|
+| "Lis ma carte Trello [nom]" / "Travaillons sur le ticket [numéro]" | Phase 0 — lecture + questions | `/planifier` |
+| "Planifie [description]" | Phase 1 — plan complet | `/planifier` |
+| "C'est bon, on démarre" | Phase 2 — implémentation étape 1 | `/coder` (ou `/implement` de mattpocock) |
+| "Étape suivante" | Phase 2 — étape suivante | `/coder` |
+| "Relis le code" | Phase 4 — relecture | `/relire` |
+| "Prépare les commits" | Phases 4 et 5 — relecture (si pas encore faite) puis proposition du commit | `/pr` (commit, push par moi, PR vers `development`) |
+| "Ferme la carte Trello" / "Ferme le ticket" | Phase 6 — mise à jour du ticket | — |
+| "Workflow complet sur [tâche]" | Phases 0 à 6 enchaînées avec validations | `/planifier` → `/coder` → `/pr` |
+
+Les skills Claude sont dans `tooling/claude/skills/` de ce dépôt ; un autre agent suit les mêmes phases à la main.

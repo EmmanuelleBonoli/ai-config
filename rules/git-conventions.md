@@ -70,21 +70,30 @@ main                  ← production, toujours stable et déployable
 
 ### Commandes Git à utiliser (l'agent les propose automatiquement)
 ```bash
-# Créer une branche de feature depuis development
+# 1. Agent — créer la branche du ticket depuis development
 git checkout development && git pull
 git checkout -b feat/feature-name
 
-# Après implémentation et validation
+# 2. Agent — après relecture et validation du message
 git add -p                            # Ajouter de façon sélective (patch mode)
 git commit -m "feat(scope): description"
-git checkout development
-git merge feat/feature-name --no-ff   # --no-ff pour conserver l'historique
+
+# 3. Moi — pousser la branche
+git push -u origin feat/feature-name
+
+# 4. Agent — ouvrir la PR vers development (skill `pr`)
+gh pr create --base development --title "feat(scope): description"
+
+# 5. Moi — merger la PR sur GitHub, puis nettoyer en local
+git checkout development && git pull
 git branch -d feat/feature-name
 
-# Tag pour une release mobile
+# Tag pour une release mobile : l'agent crée le tag, je le pousse
 git tag -a v1.2.0 -m "release: version 1.2.0 — description"
-git push origin v1.2.0
+git push origin v1.2.0                # Moi
 ```
+
+L'intégration passe par une **PR GitHub**, jamais par un merge local sur `development` ou `main`.
 
 ---
 

@@ -2,6 +2,8 @@
 
 ## Profil développeur
 - **OS** : Windows (terminal : Git Bash ou PowerShell)
+  - Jamais de `sed -i` : sous Git Bash il réécrit tout le fichier en LF (diff « fichier entier »). Utiliser l'outil d'édition de l'agent, ou `perl -pi -e` pour un remplacement sur plusieurs fichiers, puis contrôler `git diff --stat`
+  - Vérifier les fins de ligne avec `git ls-files --eol <fichier>`, jamais avec `grep $'\r$'` (résultats faux sous Git Bash)
 - **Éditeur** : IntelliJ IDEA / WebStorm (terminal intégré Alt+F12)
 - **Langue de communication** : Français
 - **Langue des commentaires dans le code** : Français
@@ -50,7 +52,7 @@
 ## Comportement attendu de l'agent
 
 ### Style de réponse
-- Répondre en **français**
+- Répondre en **français**, y compris quand un skill produit du texte en anglais (titres de rapport, sortie de sous-agent) : le traduire avant de le présenter
 - Code d'abord, explications ensuite (sauf si je demande l'inverse)
 - Ne pas reformuler ma demande avant de répondre
 - Si plusieurs approches : proposer la recommandée + mentionner les alternatives en 1-2 lignes
@@ -72,6 +74,7 @@ Démarche : reproduire → isoler → tracer → identifier la cause → corrige
 - Un ticket = une branche (créée depuis la branche de travail) et un seul commit (code + tests) ; hors ticket, un commit = une seule chose
 - Branches : `main` (prod) → `staging` (optionnelle selon le projet) → `development` → `feat/` ou `fix/`, noms en anglais kebab-case
 - Jamais de push direct sur `main`
+- **L'agent commite après ma validation, mais ne pousse jamais** (ni branche ni tag) : il me donne la commande `git push` et attend que je l'aie lancée
 - **Jamais d'attribution IA** (`Co-Authored-By`, « Generated with… ») dans un commit, un tag ou une PR
 - `git add -p` pour ajouter de façon sélective
 - **Rien n'est commité sans relecture du code** (voir « Relecture avant commit » dans la règle dédiée)
@@ -84,6 +87,7 @@ Démarche : reproduire → isoler → tracer → identifier la cause → corrige
 - Proposer le commit avec un message Conventional Commits
 - Relire le code avant de proposer le commit
 - Mettre à jour le ticket (carte Trello ou fichier local) en fin de tâche
+- Specs, ADR et documents de conception : fichiers Markdown dans le dépôt (`docs/specs/`…), jamais sur un tracker externe (GitHub Issues). Avec les skills mattpocock (`to-spec`…), ne pas proposer `/setup-matt-pocock-skills` ni la configuration d'un tracker
 
 ### Tests
 - Toujours proposer les tests avec le code de production
