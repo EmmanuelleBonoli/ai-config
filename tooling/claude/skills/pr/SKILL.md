@@ -75,3 +75,7 @@ Si `gh` échoue (non authentifié, etc.) : afficher l'erreur et proposer des pis
 
 → Tu peux la consulter et merger quand tu es prête.
 ```
+
+### 8. Bilan ai-config
+
+Faire le bilan prévu dans « Évolution des règles » (`AGENTS.md` d'ai-config) : si la tâche a révélé une règle commune nouvelle ou une règle à mettre à jour, éditer ai-config et proposer le commit dans ce dépôt. Sinon, ne rien dire.

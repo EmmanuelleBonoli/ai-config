@@ -24,20 +24,8 @@ type(scope): description courte en français
 | `style` | Formatage, indentation (aucune logique) | `style(composants): reformatage prettier` |
 | `ci` | Pipelines CI/CD | `ci(github): ajout workflow de build automatique` |
 
-### Scopes recommandés selon la stack
-```
-# Backend Spring Boot
-auth, user, commande, produit, api, db, config, security
-
-# Frontend Vue / Next.js
-auth, layout, composants, store, router, api
-
-# Mobile Flutter / React Native
-auth, navigation, notifications, ui, firebase
-
-# Infra
-docker, env, deps
-```
+### Scopes recommandés
+Scopes communs : `docker`, `env`, `deps`. Scopes propres à la techno : voir `rules/stacks/<techno>.md`.
 
 ### Règles strictes
 - Description en **minuscules**, en français, sans point final
@@ -139,7 +127,9 @@ Quand je dis "prépare les commits", l'agent doit :
 
 ---
 
-## .gitignore global Windows + stack complète
+## .gitignore commun (Windows, IntelliJ, secrets)
+
+À compléter par la section `.gitignore` du fichier `rules/stacks/<techno>.md` du projet.
 
 ```gitignore
 # ===== SECRETS & ENVIRONNEMENT =====
@@ -158,34 +148,6 @@ firebase_options.dart
 *.p12
 *.p8
 *.pem
-
-# ===== JAVA / SPRING BOOT =====
-target/
-*.class
-*.jar
-*.war
-*.ear
-.mvn/wrapper/maven-wrapper.jar
-hs_err_pid*
-
-# ===== NODE.JS / FRONTEND =====
-node_modules/
-dist/
-.next/
-.nuxt/
-.output/
-npm-debug.log*
-yarn-error.log*
-
-# ===== FLUTTER / DART =====
-build/
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-*.g.dart        # sauf si générés intentionnellement
-*.freezed.dart  # sauf si générés intentionnellement
 
 # ===== INTELLIJ / WEBSTORM =====
 .idea/

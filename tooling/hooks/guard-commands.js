@@ -34,7 +34,12 @@ const RULES = {
   },
   // sed -i convertit les fins de ligne CRLF en LF sous Git Bash.
   'no-sed-inplace': {
-    test: (cmd) => /\bsed\b[^|;&]*\s(?:-[a-zA-Z]*i|--in-place)\b/.test(cmd),
+    // sed doit être la commande lancée : en début de segment (début, |, ;, &, (, $( ,
+    // saut de ligne, -exec de find), éventuellement derrière rtk/sudo/env/xargs.
+    // Sinon un simple texte « sed -i » dans une chaîne (message, remplacement perl)
+    // serait bloqué à tort.
+    test: (cmd) =>
+      /(?:^|[|;&(\n]|\$\(|\s-exec\s)\s*(?:(?:rtk|sudo|env|command|xargs(?:\s+-\S+)*)\s+)*sed\s[^|;&\n]*?(?<=\s)(?:-[a-zA-Z]*i|--in-place)\b/.test(cmd),
     reason:
       "sed -i interdit : il convertit CRLF en LF. Utiliser l'outil Edit ou perl -pi -e.",
   },

@@ -11,6 +11,7 @@ ne refais que le branchement.
 | `AGENTS.md` | Point d'entrée : profil, stacks, conventions, comportement attendu |
 | `rules/git-conventions.md` | Conventional Commits, branches, relecture obligatoire, workflow de commit |
 | `rules/workflow-developpement.md` | Workflow ticket (Trello ou `.scratch/`) → plan → code → relecture → commit |
+| `rules/stacks/<techno>.md` | Règles propres à une techno (ex. `flutter.md`), importées seulement par les projets concernés pour ne pas tout charger partout |
 | `tooling/hooks/guard-commands.js` | Bloque `git push`, `sed -i` et l'attribution IA (règles passées en arguments) |
 | `tooling/claude/skills/` | Skills Claude Code : `/planifier` (ticket → plan), `/coder` (plan → code + tests), `/relire` (relecture Règles + Ticket), `/pr` (commit unique → PR) — spécifiques à Claude, rangés ici pour être versionnés |
 
@@ -59,9 +60,12 @@ chaque outil se branche via son fichier de configuration global.
 
 ## Ajouter une règle
 
-- Les agents doivent proposer d'eux-mêmes une évolution de ce dépôt quand une
-  règle commune apparaît ou change (voir « Évolution des règles » dans `AGENTS.md`).
+- En fin de chaque tâche, les agents font un bilan : si une règle commune est
+  apparue ou a changé, ils éditent ce dépôt et proposent le commit (voir
+  « Évolution des règles » dans `AGENTS.md`).
 - Règle de travail : l'écrire dans `AGENTS.md` ou dans `rules/`, en parlant de
-  « l'agent », jamais d'un outil précis.
+  « l'agent », jamais d'un outil précis. Règle propre à une techno :
+  `rules/stacks/<techno>.md`, à importer depuis le `CLAUDE.md`/`AGENTS.md` des
+  projets de cette techno.
 - Garde automatique : ajouter une entrée dans `RULES` de `guard-commands.js`
   et son cas de test, puis l'activer dans le fichier de réglages concerné.

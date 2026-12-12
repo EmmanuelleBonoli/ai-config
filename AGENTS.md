@@ -14,13 +14,15 @@
 | Domaine | Technologie principale | Alternative connue |
 |---|---|---|
 | Frontend web | Vue 3 + Pinia | React / Next.js + Zustand |
-| Mobile | Flutter (Riverpod) | React Native (Expo) |
+| Mobile | Flutter (Provider ou Riverpod selon le projet) | React Native (Expo) |
 | Backend | Java Spring Boot 3.x | — |
 | Base de données | MySQL / MariaDB | Firebase Firestore |
 | Infra | Docker + docker-compose | — |
 | Auth / Analytics | Firebase Auth + Google Analytics | — |
 | Gestion de tickets | Trello (accès agent si disponible) | — |
 | Versioning | Git — Conventional Commits | — |
+
+Les règles propres à chaque techno sont dans `rules/stacks/` (`flutter.md`, `vue.md`, `react.md`, `typescript.md`, `spring.md`, `sql.md`) et ne sont chargées que par les projets concernés.
 
 ## Conventions universelles
 
@@ -30,20 +32,14 @@
 - Variables et fonctions : `camelCase`
 - Classes, composants, widgets : `PascalCase`
 - Constantes globales : `SCREAMING_SNAKE_CASE`
-- Fichiers Vue/React : `PascalCase.vue` / `PascalCase.tsx`
-- Fichiers Dart/Flutter : `snake_case.dart`
-- Fichiers services/utils TS : `kebab-case.ts`
-- Tables SQL : `snake_case` au pluriel (`users`, `product_orders`)
+- Noms de fichiers : selon la techno (voir `rules/stacks/`)
 
 ### Commentaires
 - Toujours en **français**
 - Commenter le **POURQUOI**, jamais le QUOI évident
-- JSDoc sur toutes les fonctions publiques TypeScript
-- KDoc sur toutes les méthodes publiques Java
-- DartDoc sur toutes les méthodes publiques Dart
+- Documenter toutes les fonctions et méthodes publiques, avec le format de doc de la techno (voir `rules/stacks/`)
 
 ### Qualité
-- Pas de `any` TypeScript sans commentaire `// justification : ...`
 - Typer explicitement tous les retours de fonctions
 - Taille max d'une fonction : ~50 lignes — sinon découper
 - Pas de `catch` vide — toujours logger + gérer
@@ -68,6 +64,9 @@
 
 ### Debug
 Démarche : reproduire → isoler → tracer → identifier la cause → corriger → vérifier. Ne pas corriger un symptôme sans avoir trouvé la cause.
+
+### Calage visuel (UI, jeu)
+Ne pas coder un placement ou une géométrie à l'aveugle (constantes devinées) : me demander des valeurs ou un croquis, ou lancer l'app et ajuster 1 ou 2 valeurs à la fois en regardant le rendu. Des tests verts sur la géométrie ne disent pas que le rendu est juste.
 
 ### Git & versioning (voir règle dédiée : @rules/git-conventions.md)
 - Conventional Commits en français, 72 car. max
@@ -97,6 +96,10 @@ Démarche : reproduire → isoler → tracer → identifier la cause → corrige
 
 ### Évolution des règles (ce dépôt `ai-config`)
 - Ce dépôt (`C:/Users/ebono/Desktop/CodePerso/ai-config`) est la source unique des règles communes à tous mes projets
-- Si je formule une nouvelle préférence valable pour tous les projets, ou si une règle existante s'avère incomplète, contredite ou dépassée : **proposer de faire évoluer ai-config** (fichier concerné + texte proposé), puis, après ma validation, l'éditer et proposer le commit dans ce dépôt
+- **Bilan ai-config en fin de chaque tâche** (après le commit ou la PR, workflow allégé compris) : se demander si la tâche a révélé une règle commune nouvelle, ou une règle d'ai-config incomplète, contredite ou dépassée (une correction que j'ai dû faire à l'agent, un piège rencontré, une pratique qui a changé). Si oui : **éditer directement ai-config, puis me proposer le commit dans ce dépôt** (diff + message), que je valide ou refuse. Si non, ne rien dire
+- Même chose en cours de tâche si je formule une nouvelle préférence valable pour tous les projets
 - Ne pas stocker une règle commune seulement dans la mémoire propre à un outil ou dans un projet : elle y serait perdue pour les autres projets et les autres outils
-- Ce qui est propre à un seul projet va dans le `CLAUDE.md`/`AGENTS.md` de ce projet, pas ici
+- Où écrire :
+  - règle valable quelle que soit la techno : ce fichier ou `rules/`
+  - règle propre à une techno (Flutter, Vue, Spring…) : `rules/stacks/<techno>.md`, que seuls les projets de cette techno importent depuis leur `CLAUDE.md`/`AGENTS.md` (ex. `@C:/Users/ebono/Desktop/CodePerso/ai-config/rules/stacks/flutter.md`) ; créer le fichier s'il n'existe pas encore
+  - règle propre à un seul projet : le `CLAUDE.md`/`AGENTS.md` de ce projet, pas ici

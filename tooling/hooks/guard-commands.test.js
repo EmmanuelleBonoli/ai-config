@@ -22,6 +22,10 @@ const blocked = [
   ['no-sed-inplace', "sed -E -i 's/a/b/' f"],
   ['no-sed-inplace', "sed -Ei 's/a/b/' f"],
   ['no-sed-inplace', "sed --in-place 's/a/b/' f"],
+  ['no-sed-inplace', "rtk sed -i 's/a/b/' f"],
+  ['no-sed-inplace', "cd lib && sed -i 's/a/b/' f.dart"],
+  ['no-sed-inplace', "grep -l x lib | xargs sed -i 's/a/b/'"],
+  ['no-sed-inplace', "find lib -name '*.dart' -exec sed -i 's/a/b/' {} +"],
   ['no-ai-attribution', 'git commit -m "feat: x\n\nCo-Authored-By: Claude <noreply@anthropic.com>"'],
   ['no-ai-attribution', "git commit -m @'\nfix: y\n\nco-authored-by: Claude Opus\n'@"],
   ['no-ai-attribution', 'gh pr create --body "Résumé\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"'],
@@ -49,6 +53,9 @@ const allowed = [
   "sed -n '1,20p' fichier.dart",
   "sed 's/a/b/' entree.txt > sortie.txt",
   "grep -i pushNotification lib -r | sed 's/x/y/'",
+  // Faux positif rencontré : « sed -i » cité dans du texte, pas lancé
+  "perl -pi -e 's/a/pas de sed -i, fins de ligne/' memo.md",
+  'git commit -m "docs(regles): interdire sed -i sous Windows"',
   'flutter test --reporter failures-only',
   'gh pr view 12',
 ];

@@ -132,9 +132,7 @@ Après l'implémentation complète :
 
 ### Couverture minimale attendue
 - **Services / logique métier** : 80%+
-- **Controllers Spring Boot** : tester tous les cas HTTP (200, 400, 401, 404, 500)
-- **Stores Pinia / Zustand** : tester les actions principales et les états d'erreur
-- **Widgets Flutter** : tests de rendu + interactions principales
+- Attentes propres à la techno (controllers, stores, widgets…) : voir `rules/stacks/<techno>.md`
 
 ---
 
@@ -157,6 +155,8 @@ Après la relecture :
 3. Proposer **un seul commit** pour le ticket (code + tests), message Conventional Commits
 4. Attendre ma validation
 5. Exécuter
+6. Me donner la commande `git push -u origin <branche>` et attendre que je l'aie lancée (l'agent ne pousse jamais)
+7. Ouvrir la PR vers la branche de travail (`development` par défaut), titre = message du commit, et me donner le lien
 
 ---
 
@@ -181,6 +181,8 @@ Notes : [points importants à retenir]"
 → Je mets à jour Trello ?
 ```
 
+**Bilan ai-config** (à chaque fin de tâche, workflow allégé compris) : voir « Évolution des règles » dans `AGENTS.md`.
+
 ---
 
 ## Workflow allégé (tâches simples)
@@ -193,6 +195,7 @@ Pour les corrections triviales (bug mineur, typo, renommage, petite config) :
 3. Je relis le changement
 4. Je propose le commit
 5. Tu valides
+6. Bilan ai-config
 ```
 
 Pas de plan complet, pas de découpage en étapes — aller droit au but. La relecture reste obligatoire.
