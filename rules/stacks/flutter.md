@@ -7,6 +7,7 @@ Importé uniquement par les projets Flutter, depuis leur `CLAUDE.md`/`AGENTS.md`
 
 - Fichiers : `snake_case.dart`
 - DartDoc (`///`) sur toutes les méthodes publiques
+- Ne pas lancer `dart format` sur un fichier modifié si le dépôt n'est pas déjà formaté : il reformate aussi les lignes sans rapport et noie le diff ; formater à la main les lignes touchées
 - Un enfant qui déborde de son parent (`Stack` en `Clip.none`, `Positioned` négatif) est dessiné mais ne reçoit pas les taps hors des bornes du parent : réserver la place du débord dans le parent
 
 ## Accessibilité
