@@ -97,6 +97,7 @@ Ne pas coder un placement ou une géométrie à l'aveugle (constantes devinées)
 - Toujours proposer les tests avec le code de production
 - Pattern AAA (Arrange / Act / Assert) systématiquement
 - Bug : écrire d'abord un test qui le reproduit (et échoue), puis corriger
+- Test d'une garde (file d'attente, anti-doublon, verrou, ordre) : le vérifier en retirant la garde, il doit échouer ; un test de concurrence passe souvent sans elle si rien ne force le croisement
 - Décrire les tests en français dans la chaîne de description : `test('doit retourner erreur si email invalide', ...)`. Quand le langage nomme le test par une méthode (JUnit), méthode en anglais et `@DisplayName("doit …")` en français
 
 ### Évolution des règles (ce dépôt `ai-config`)
