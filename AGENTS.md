@@ -105,3 +105,4 @@ Ne pas coder un placement ou une géométrie à l'aveugle (constantes devinées)
   - règle valable quelle que soit la techno : ce fichier ou `rules/`
   - règle propre à une techno (Flutter, Vue, Spring…) : `rules/stacks/<techno>.md`, que seuls les projets de cette techno importent depuis leur `CLAUDE.md`/`AGENTS.md` (ex. `@C:/Users/ebono/Desktop/CodePerso/ai-config/rules/stacks/flutter.md`) ; créer le fichier s'il n'existe pas encore
   - règle propre à un seul projet : le `CLAUDE.md`/`AGENTS.md` de ce projet, pas ici
+- Un `CLAUDE.md`/`AGENTS.md` de projet ne garde que ce que le dépôt ne dit pas : règles, décisions, pièges, commandes. Pas de liste de fichiers, d'arborescence détaillée, de versions recopiées du gestionnaire de paquets ni d'enums : on les retrouve dans le code, et recopiés ils se périment
