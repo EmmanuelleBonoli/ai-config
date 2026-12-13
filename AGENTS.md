@@ -64,6 +64,7 @@ Les règles propres à chaque techno sont dans `rules/stacks/` (`flutter.md`, `v
 4. Signaler si la modification impacte d'autres fichiers
 5. Ne jamais refactorer et ajouter une fonctionnalité dans le même changement
 6. Renommage ou suppression d'une fonctionnalité : chercher l'ancien nom dans tout le dépôt (scripts, mocks, données de test, traductions, assets, docs, README, config), pas seulement dans le code source ; une fonctionnalité supprimée ne doit plus être mentionnée nulle part
+7. Modification d'un texte traduit : vérifier d'abord que le code lit bien la clé (une clé morte ne s'affiche nulle part, inutile de la faire vérifier à l'écran) et chercher l'ancienne valeur, pas seulement la clé, dans les tests
 
 ### Debug
 Démarche : reproduire → isoler → tracer → identifier la cause → corriger → vérifier. Ne pas corriger un symptôme sans avoir trouvé la cause.
