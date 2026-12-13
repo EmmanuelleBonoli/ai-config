@@ -27,6 +27,7 @@ Quand je dis "travaillons sur la carte [nom]", "lis ma tâche Trello" ou "travai
 2. Identifier les **zones d'ombre** — informations manquantes ou ambiguës
 3. Poser ses questions de clarification **avant** de planifier
 4. Ne pas supposer ce qui n'est pas écrit
+5. Un défaut de même cause repéré ailleurs pendant l'exploration (même composant, même calcul) fait partie du ticket : l'inclure au plan, pas le classer « hors ticket »
 
 ### Template de questions de clarification
 ```
