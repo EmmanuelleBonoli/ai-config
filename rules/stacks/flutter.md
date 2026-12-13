@@ -7,6 +7,7 @@ Importé uniquement par les projets Flutter, depuis leur `CLAUDE.md`/`AGENTS.md`
 
 - Fichiers : `snake_case.dart`
 - DartDoc (`///`) sur toutes les méthodes publiques
+- Un enfant qui déborde de son parent (`Stack` en `Clip.none`, `Positioned` négatif) est dessiné mais ne reçoit pas les taps hors des bornes du parent : réserver la place du débord dans le parent
 
 ## Tests
 

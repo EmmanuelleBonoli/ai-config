@@ -44,6 +44,7 @@ Les règles propres à chaque techno sont dans `rules/stacks/` (`flutter.md`, `v
 - Taille max d'une fonction : ~50 lignes — sinon découper
 - Pas de `catch` vide — toujours logger + gérer
 - Gestion d'erreur explicite partout, surtout en mobile
+- Pas d'import circulaire : un composant générique (dossier commun) ne dépend jamais d'un écran ou d'une fenêtre métier. Il reçoit un rappel, et c'est le parent qui ouvre l'écran
 
 ## Comportement attendu de l'agent
 

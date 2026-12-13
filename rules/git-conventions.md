@@ -108,6 +108,7 @@ Quand je dis "prépare les commits", l'agent doit :
 - Classer les constats par gravité : **Critique** (bug, faille, perte de données — bloque le commit), **Important** (à corriger), **Suggestion** (amélioration facultative).
 - Vérifier aussi la sécurité : aucun secret en dur ni commité, entrées externes validées, pas d'injection (SQL, commande, HTML).
 - Présenter les constats, corriger ceux que je valide, puis seulement proposer le commit.
+- Un constat lié au code du ticket (doublon d'une constante qu'on vient de toucher, petite incohérence voisine) se corrige dans le ticket : ne pas le renvoyer à un ticket séparé sous prétexte de périmètre
 
 ### Exemple de proposition attendue (hors ticket, plusieurs changements indépendants)
 ```
