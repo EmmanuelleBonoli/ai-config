@@ -9,6 +9,16 @@ Importé uniquement par les projets Flutter, depuis leur `CLAUDE.md`/`AGENTS.md`
 - DartDoc (`///`) sur toutes les méthodes publiques
 - Un enfant qui déborde de son parent (`Stack` en `Clip.none`, `Positioned` négatif) est dessiné mais ne reçoit pas les taps hors des bornes du parent : réserver la place du débord dans le parent
 
+## Accessibilité
+
+Moyens Flutter des règles de `rules/accessibilite.md` :
+
+- Libellé : `tooltip` sur `IconButton` (lu par le lecteur d'écran), sinon `Semantics(label: …, button: true)` ; décoratif : `ExcludeSemantics` ou `excludeFromSemantics: true` sur `Image`/`GestureDetector`
+- Regrouper une information en plusieurs widgets (icône + nombre) : `MergeSemantics`, ou `Semantics(label: …)` + `ExcludeSemantics` sur les enfants
+- Zone de tap : `materialTapTargetSize: MaterialTapTargetSize.padded` (défaut), ne pas le passer à `shrinkWrap` ; un `GestureDetector` sur une petite forme reçoit un `SizedBox`/`Padding` d'au moins 48 × 48
+- Taille de police : ne pas forcer `textScaler: TextScaler.noScaling` ; borner si besoin avec `MediaQuery.textScalerOf(context).clamp(...)`, et éviter les `SizedBox` de hauteur fixe autour d'un texte
+- Animations : couper ou raccourcir les animations infinies ou décoratives si `MediaQuery.disableAnimationsOf(context)` est vrai
+
 ## Tests
 
 - Widgets : tests de rendu + interactions principales

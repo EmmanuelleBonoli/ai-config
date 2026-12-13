@@ -11,6 +11,7 @@ ne refais que le branchement.
 | `AGENTS.md` | Point d'entrée : profil, stacks, conventions, comportement attendu |
 | `rules/git-conventions.md` | Conventional Commits, branches, relecture obligatoire, workflow de commit |
 | `rules/workflow-developpement.md` | Workflow ticket (Trello ou `.scratch/`) → plan → code → relecture → commit |
+| `rules/accessibilite.md` | Accessibilité de toute UI (lecteur d'écran, zones de tap, contraste, police, animations), vérifiée par la relecture |
 | `rules/stacks/<techno>.md` | Règles propres à une techno (ex. `flutter.md`), importées seulement par les projets concernés pour ne pas tout charger partout |
 | `templates/CLAUDE.md` | Modèle de `CLAUDE.md`/`AGENTS.md` pour un nouveau projet (imports de stacks, `staging` oui/non, sections à remplir) |
 | `tooling/hooks/guard-commands.js` | Bloque `git push`, `sed -i` et l'attribution IA (règles passées en arguments) |
