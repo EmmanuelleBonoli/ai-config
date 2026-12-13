@@ -2,6 +2,7 @@
 
 ## Profil développeur
 - **OS** : Windows (terminal : Git Bash ou PowerShell)
+  - Commandes que je dois lancer moi-même : compatibles avec Windows PowerShell 5.1, donc sans `&&` (préférer `git -C <dossier> …` ou deux commandes séparées)
   - Jamais de `sed -i` : sous Git Bash il réécrit tout le fichier en LF (diff « fichier entier »). Utiliser l'outil d'édition de l'agent, ou `perl -pi -e` pour un remplacement sur plusieurs fichiers, puis contrôler `git diff --stat`
   - Vérifier les fins de ligne avec `git ls-files --eol <fichier>`, jamais avec `grep $'\r$'` (résultats faux sous Git Bash)
 - **Éditeur** : IntelliJ IDEA / WebStorm (terminal intégré Alt+F12)
