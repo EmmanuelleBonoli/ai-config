@@ -12,6 +12,7 @@ Importé uniquement par les projets Flutter, depuis leur `CLAUDE.md`/`AGENTS.md`
 ## Tests
 
 - Widgets : tests de rendu + interactions principales
+- `tester.ensureSemantics()` : appeler `dispose()` sur le handle à la fin du corps du test, pas via `addTearDown` (la vérification des handles non libérés passe avant les tearDowns et fait échouer le test)
 
 ## Lancer et vérifier
 
