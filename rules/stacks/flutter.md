@@ -23,6 +23,7 @@ Moyens Flutter des règles de `rules/accessibilite.md` :
 
 - Widgets : tests de rendu + interactions principales
 - `tester.ensureSemantics()` : appeler `dispose()` sur le handle à la fin du corps du test, pas via `addTearDown` (la vérification des handles non libérés passe avant les tearDowns et fait échouer le test)
+- `tester.tap()` sur un widget recouvert n'émet qu'un avertissement (« would not hit test ») et le test peut passer sans rien avoir touché : lire ces avertissements, et appeler le rappel directement si le recouvrement est voulu
 
 ## Lancer et vérifier
 
