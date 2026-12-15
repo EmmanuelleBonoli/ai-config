@@ -47,6 +47,21 @@ def square_remover(position: tuple[int, int], noise_pixel: tuple[int, int] | Non
     return remove
 
 
+def ring_remover(hole_alpha: int, open_to_edge: bool = False) -> gi.Remover:
+    """Faux détoureur : anneau opaque 6x6 en (2, 2), centre 2x2 d'opacité `hole_alpha`.
+
+    Avec `open_to_edge`, une brèche relie le centre à l'extérieur.
+    """
+    def remove(image: Image.Image) -> Image.Image:
+        result = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        result.paste(Image.new("RGBA", (6, 6), (0, 0, 0, 255)), (2, 2))
+        result.paste(Image.new("RGBA", (2, 2), (60, 60, 60, hole_alpha)), (4, 4))
+        if open_to_edge:
+            result.paste(Image.new("RGBA", (2, 2), (0, 0, 0, 0)), (4, 2))
+        return result
+    return remove
+
+
 def http_error(code: int, message: str = "boom") -> urllib.error.HTTPError:
     """Erreur HTTP au format de l'API Gemini."""
     body = io.BytesIO(json.dumps({"error": {"message": message}}).encode())
@@ -243,6 +258,44 @@ class PostProcessTest(unittest.TestCase):
         # Assert
         self.assertEqual(image.size, (4, 4))
 
+    def test_restores_original_color_of_near_opaque_pixels(self) -> None:
+        """doit rendre opaques les pixels presque pleins avec leur couleur d'origine"""
+        # Arrange : rembg laisse l'intérieur à 252 et assombrit sa couleur
+        def remover(image: Image.Image) -> Image.Image:
+            return Image.new("RGBA", image.size, (40, 0, 0, 252))
+        # Act
+        image = gi.post_process(png_bytes((4, 4), (255, 0, 0, 255)), True, None,
+                                remover=remover)
+        # Assert
+        self.assertEqual(image.getpixel((1, 1)), (255, 0, 0, 255))
+
+    def test_fills_enclosed_transparent_area_when_requested(self) -> None:
+        """doit rendre opaque une zone translucide enfermée avec fill_holes"""
+        # Arrange : reflet blanc rendu translucide et grisé par rembg
+        source = png_bytes((10, 10), (255, 255, 255, 255))
+        # Act
+        image = gi.post_process(source, True, None, keep_canvas=True, fill_holes=True,
+                                remover=ring_remover(hole_alpha=120))
+        # Assert
+        self.assertEqual(image.getpixel((4, 4)), (255, 255, 255, 255))
+
+    def test_keeps_enclosed_transparent_area_by_default(self) -> None:
+        """ne doit pas boucher une zone enfermée sans fill_holes"""
+        # Arrange / Act
+        image = gi.post_process(png_bytes((10, 10)), True, None, keep_canvas=True,
+                                remover=ring_remover(hole_alpha=120))
+        # Assert
+        self.assertEqual(image.getpixel((4, 4))[3], 120)
+
+    def test_keeps_area_open_to_outside_with_fill_holes(self) -> None:
+        """ne doit pas boucher une zone reliée à l'extérieur avec fill_holes"""
+        # Arrange / Act
+        image = gi.post_process(png_bytes((10, 10)), True, None, keep_canvas=True,
+                                fill_holes=True,
+                                remover=ring_remover(hole_alpha=120, open_to_edge=True))
+        # Assert
+        self.assertEqual(image.getpixel((4, 4))[3], 120)
+
     def test_uses_commercially_licensed_model(self) -> None:
         """doit détourer avec le modèle sous licence commerciale"""
         # Arrange : le défaut de rembg (BRIA) est non commercial
@@ -335,6 +388,14 @@ class ValidateArgsTest(unittest.TestCase):
         args = gi.parse_args(["--prompt", "x", "--out", str(self.dir / "a.jpg")])
         # Act / Assert
         with self.assertRaisesRegex(gi.GenerationError, ".png"):
+            gi.validate_args(args)
+
+    def test_refuses_fill_holes_without_remove_bg(self) -> None:
+        """doit refuser --fill-holes sans --remove-bg"""
+        # Arrange
+        args = gi.parse_args(["--prompt", "x", "--out", self.out, "--fill-holes"])
+        # Act / Assert
+        with self.assertRaisesRegex(gi.GenerationError, "--remove-bg"):
             gi.validate_args(args)
 
     def test_refuses_too_many_references(self) -> None:

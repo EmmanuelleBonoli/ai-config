@@ -4,7 +4,7 @@ redimensionnement optionnels.
 Usage :
     python generate_image.py --prompt "..." --out assets/images/x.png \
         [--ref ref1.png --ref ref2.png] [--model ...] [--aspect 1:1] \
-        [--size 1K] [--remove-bg [--keep-canvas]] [--width 512] [--force]
+        [--size 1K] [--remove-bg [--keep-canvas] [--fill-holes]] [--width 512] [--force]
 
 La clé est lue dans la variable d'environnement GEMINI_API_KEY, jamais en
 argument : un argument finit dans l'historique du terminal et les journaux.
@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 try:
-    from PIL import Image, UnidentifiedImageError
+    from PIL import Image, ImageDraw, UnidentifiedImageError
 except ImportError:
     # Sans Pillow, rien ne peut fonctionner : message actionnable plutôt
     # qu'une trace Python brute.
@@ -49,6 +49,9 @@ LIST_TIMEOUT_SECONDS = 20
 DEFAULT_BG_MODEL = "isnet-general-use"
 # Opacité (0-255) en dessous de laquelle un pixel détouré est du bruit.
 ALPHA_NOISE_THRESHOLD = 30
+# Opacité (0-255) au-dessus de laquelle un pixel détouré est plein : rembg
+# laisse l'intérieur du sujet à 250-254, ce qui le rend à peine translucide.
+ALPHA_OPAQUE_THRESHOLD = 250
 
 Remover = Callable[[Image.Image], Image.Image]
 
@@ -197,7 +200,8 @@ def _describe_http_error(error: urllib.error.HTTPError) -> str:
 
 
 def post_process(image_bytes: bytes, remove_bg: bool, width: int | None,
-                 keep_canvas: bool = False, remover: Remover | None = None) -> Image.Image:
+                 keep_canvas: bool = False, fill_holes: bool = False,
+                 remover: Remover | None = None) -> Image.Image:
     """Détoure, recadre sur le contenu et redimensionne l'image générée.
 
     `remover` est injectable pour les tests (rembg télécharge un modèle de
@@ -208,7 +212,8 @@ def post_process(image_bytes: bytes, remove_bg: bool, width: int | None,
     except UnidentifiedImageError as error:
         raise GenerationError("L'API a renvoyé un fichier qui n'est pas une image.") from error
     if remove_bg:
-        image = _clean_alpha((remover or _default_remover)(image))
+        cutout = (remover or _default_remover)(image.copy())
+        image = _clean_alpha(cutout, image, fill_holes)
         # Recadrage sur la zone opaque : un asset détouré garde sinon les
         # marges de la toile, ce qui fausse son placement dans le jeu.
         bounding_box = image.getchannel("A").getbbox()
@@ -220,15 +225,47 @@ def post_process(image_bytes: bytes, remove_bg: bool, width: int | None,
     return image
 
 
-def _clean_alpha(image: Image.Image) -> Image.Image:
-    """Efface les pixels presque invisibles laissés par rembg autour du sujet.
+def _clean_alpha(cutout: Image.Image, original: Image.Image,
+                 fill_holes: bool) -> Image.Image:
+    """Nettoie la transparence laissée par rembg.
 
-    Ils forment un voile et élargiraient le recadrage.
+    - Pixels presque invisibles autour du sujet : effacés (ils forment un
+      voile et élargiraient le recadrage).
+    - Pixels presque pleins : rendus opaques. rembg assombrit leur couleur
+      en proportion de leur transparence ; on reprend donc celle de l'image
+      d'origine, la seule exacte.
+    - Avec `fill_holes` : zones transparentes enfermées dans le sujet
+      rendues opaques (voir `_enclosed_mask`).
     """
-    alpha = image.getchannel("A").point(
+    opaque = original.copy()
+    opaque.putalpha(255)
+    alpha = cutout.getchannel("A").point(
         lambda value: 0 if value <= ALPHA_NOISE_THRESHOLD else value)
-    image.putalpha(alpha)
-    return image
+    cutout.putalpha(alpha)
+    near_opaque = alpha.point(
+        lambda value: 255 if value >= ALPHA_OPAQUE_THRESHOLD else 0)
+    cutout = Image.composite(opaque, cutout, near_opaque)
+    if fill_holes:
+        cutout = Image.composite(opaque, cutout, _enclosed_mask(cutout))
+    return cutout
+
+
+def _enclosed_mask(image: Image.Image) -> Image.Image:
+    """Masque des pixels non opaques qu'aucun chemin ne relie au bord.
+
+    rembg rend translucides (donc grisés) les reflets blancs entourés d'un
+    contour. Option à la demande : un vrai trou (anse, anneau) n'est pas
+    distinguable d'un reflet et serait bouché aussi.
+    """
+    width, height = image.size
+    # Cadre d'un pixel : le remplissage part de l'extérieur même quand le
+    # sujet touche le bord de la toile.
+    mask = Image.new("L", (width + 2, height + 2), 255)
+    mask.paste(image.getchannel("A").point(
+        lambda value: 0 if value == 255 else 255), (1, 1))
+    ImageDraw.floodfill(mask, (0, 0), 0)
+    # Ce qui reste à 255 n'a pas été atteint depuis l'extérieur.
+    return mask.crop((1, 1, width + 1, height + 1))
 
 
 def _default_remover(image: Image.Image) -> Image.Image:
@@ -261,6 +298,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--remove-bg", action="store_true")
     parser.add_argument("--keep-canvas", action="store_true",
                         help="après détourage, garder la toile entière au lieu de recadrer")
+    parser.add_argument("--fill-holes", action="store_true",
+                        help="après détourage, rendre opaques les zones transparentes "
+                             "enfermées dans le sujet (reflets) ; bouche aussi les vrais trous")
     parser.add_argument("--width", type=int)
     parser.add_argument("--force", action="store_true",
                         help="écraser le fichier de sortie s'il existe")
@@ -292,6 +332,8 @@ def validate_args(args: argparse.Namespace) -> None:
     not_images = [str(ref) for ref in args.ref if image_mime_type(ref) is None]
     if not_images:
         raise GenerationError(f"Référence qui n'est pas une image : {', '.join(not_images)}")
+    if args.fill_holes and not args.remove_bg:
+        raise GenerationError("--fill-holes s'utilise avec --remove-bg.")
     if args.width is not None and args.width <= 0:
         raise GenerationError("--width doit être positif.")
 
@@ -304,7 +346,7 @@ def run(argv: list[str]) -> dict[str, Any]:
     payload = build_payload(args.prompt, args.ref, args.aspect, args.size)
     response = call_api(args.model, payload, api_key)
     image = post_process(extract_image_bytes(response), args.remove_bg, args.width,
-                         keep_canvas=args.keep_canvas)
+                         keep_canvas=args.keep_canvas, fill_holes=args.fill_holes)
     try:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         image.save(args.out, format="PNG", optimize=True)

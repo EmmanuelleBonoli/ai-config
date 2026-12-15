@@ -45,6 +45,7 @@ python "C:/Users/ebono/Desktop/CodePerso/ai-config/tooling/claude/skills/generer
 | `--size` | `512` (Nano Banana 2 seulement, le moins cher), `1K`, `2K`, `4K` (modèles 3.x seulement) |
 | `--remove-bg` | Détourage local (rembg) + recadrage sur le contenu |
 | `--keep-canvas` | Avec `--remove-bg` : garder la toile entière (asset à superposer à un autre de même taille) |
+| `--fill-holes` | Avec `--remove-bg` : rendre opaques les zones enfermées dans le sujet (reflet blanc devenu gris translucide) ; bouche aussi les vrais trous (anse, anneau), donc seulement si le sujet n'en a pas |
 | `--width` | Largeur finale en px, proportions gardées |
 | `--force` | Écraser un fichier existant (seulement si demandé) |
 
