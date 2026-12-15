@@ -49,6 +49,7 @@ Les règles propres à chaque techno sont dans `rules/stacks/` (`flutter.md`, `v
 - Gestion d'erreur explicite partout, surtout en mobile
 - Pas d'import circulaire : un composant générique (dossier commun) ne dépend jamais d'un écran ou d'une fenêtre métier. Il reçoit un rappel, et c'est le parent qui ouvre l'écran
 - Toute interface respecte les règles d'accessibilité de `rules/accessibilite.md` (libellés lecteur d'écran, zones de tap, contraste, taille de police système, animations)
+- Dépendance qui télécharge un modèle, une police ou des données au premier usage (ex. `rembg`) : vérifier la licence de ce qu'elle télécharge par défaut, pas seulement celle du paquet, et imposer explicitement une variante utilisable commercialement
 
 ## Comportement attendu de l'agent
 
