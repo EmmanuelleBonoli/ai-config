@@ -15,9 +15,11 @@ ne refais que le branchement.
 | `rules/stacks/<techno>.md` | Règles propres à une techno (ex. `flutter.md`), importées seulement par les projets concernés pour ne pas tout charger partout |
 | `templates/CLAUDE.md` | Modèle de `CLAUDE.md`/`AGENTS.md` pour un nouveau projet (imports de stacks, `staging` oui/non, sections à remplir) |
 | `tooling/hooks/guard-commands.js` | Bloque `git push`, `sed -i` et l'attribution IA (règles passées en arguments) |
-| `tooling/claude/skills/` | Skills Claude Code : `/planifier` (ticket → plan), `/coder` (plan → code + tests), `/relire` (relecture Règles + Ticket), `/pr` (commit unique → PR) — spécifiques à Claude, rangés ici pour être versionnés |
+| `tooling/claude/skills/` | Skills Claude Code : `/planifier` (ticket → plan), `/coder` (plan → code + tests), `/relire` (relecture Règles + Ticket), `/pr` (commit unique → PR), `generer-image` (PNG via l'API Gemini, payant à l'usage, clé dans `GEMINI_API_KEY`) — spécifiques à Claude, rangés ici pour être versionnés |
 
 Tests des hooks : `node --test tooling/hooks/guard-commands.test.js`
+
+Tests du skill `generer-image` (API simulée) : `python -m unittest discover -v -s tooling/claude/skills/generer-image`
 
 Ce qui est propre à un projet reste dans le dépôt du projet (son `CLAUDE.md`
 ou `AGENTS.md`), pas ici.
@@ -44,7 +46,7 @@ chaque outil se branche via son fichier de configuration global.
   jonction par skill, car `~/.claude/skills/` contient aussi des dossiers gérés
   par Claude (`synced/`, `.trash/`) :
   ```powershell
-  foreach ($s in 'planifier','relire','coder','pr') {
+  foreach ($s in 'planifier','relire','coder','pr','generer-image') {
     New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\$s" -Target "C:\Users\ebono\Desktop\CodePerso\ai-config\tooling\claude\skills\$s"
   }
   ```

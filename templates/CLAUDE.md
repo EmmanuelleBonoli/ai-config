@@ -37,6 +37,15 @@ ne pas les recopier ici, n'écrire que ce qui est propre au projet.
 
 - <choix propres au projet : gestion d'état, gestion d'erreurs, services…>
 
+## Images générées
+
+<!-- Lu par le skill generer-image. Supprimer la section si le projet n'a pas d'assets visuels. -->
+
+- **Style** : <description du style graphique en une ou deux phrases>
+- **Prompt de style** (en anglais) : `<style prompt réutilisé à chaque génération>`
+- **Références** : <assets existants à joindre selon le type d'image (personnages, icônes, décors)>
+- **Sortie** : <dossier des assets et déclaration éventuelle (pubspec.yaml…)>
+
 ## Secrets & sécurité
 
 - <fichiers de secrets ignorés par git, modèle à copier, clés à ne jamais changer…>
