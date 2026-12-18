@@ -9,6 +9,7 @@ Importé uniquement par les projets Flutter, depuis leur `CLAUDE.md`/`AGENTS.md`
 - DartDoc (`///`) sur toutes les méthodes publiques
 - Ne pas lancer `dart format` sur un fichier modifié si le dépôt n'est pas déjà formaté : il reformate aussi les lignes sans rapport et noie le diff ; formater à la main les lignes touchées
 - Un enfant qui déborde de son parent (`Stack` en `Clip.none`, `Positioned` négatif) est dessiné mais ne reçoit pas les taps hors des bornes du parent : réserver la place du débord dans le parent
+- Condition de plateforme : `defaultTargetPlatform` (+ `kIsWeb`) plutôt que `dart:io Platform` : un test peut la simuler avec `debugDefaultTargetPlatformOverride` (à remettre à `null` en `tearDown`), pas `Platform`
 
 ## Accessibilité
 
@@ -32,6 +33,7 @@ Moyens Flutter des règles de `rules/accessibilite.md` :
 ## Lancer et vérifier
 
 - **Assets binaires** (images, polices, fichiers de `assets/`) : le hot reload et le hot restart ne relisent pas toujours le fichier (cache par chemin). Dès qu'une modification touche un asset binaire, me prévenir dans la même réponse qu'il faut **arrêter complètement l'app puis relancer `flutter run`**, avant que je teste.
+- **Vérifier sur le web** : `flutter run -d chrome --release`. En debug, le chargeur DDC demande des milliers de scripts à la fois : Chrome en refuse (`ERR_INSUFFICIENT_RESOURCES`), d'où des `Library not defined` et un `main()` qui plante, sans rapport avec le code ; une erreur absente de cette console ne prouve donc rien
 
 ## Git
 
