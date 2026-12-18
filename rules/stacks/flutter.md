@@ -26,6 +26,7 @@ Moyens Flutter des règles de `rules/accessibilite.md` :
 - `tester.ensureSemantics()` : appeler `dispose()` sur le handle à la fin du corps du test, pas via `addTearDown` (la vérification des handles non libérés passe avant les tearDowns et fait échouer le test)
 - `tester.tap()` sur un widget recouvert n'émet qu'un avertissement (« would not hit test ») et le test peut passer sans rien avoir touché : lire ces avertissements, et appeler le rappel directement si le recouvrement est voulu
 - Un `Future` créé hors de la zone fake-async (dans `setUp`, `setUpAll` ou au niveau du fichier, par exemple la file d'attente d'un service) ne progresse jamais avec `pump()` et le test reste bloqué : préparer ce service dans le corps de `testWidgets`
+- Flame en test de widgets : les images se chargent hors du temps simulé, `pump()` ne les fait jamais aboutir. Vider `Flame.images.clearCache()` au début du test (un chargement lancé par un test précédent resterait en attente pour toujours), puis attendre par petits pas `tester.runAsync(() => Future.delayed(20 ms))` + `pump()` jusqu'à ce que les composants soient chargés
 - Fermer une fenêtre (`showDialog`, bottom sheet) : `pump()` puis `pump(durée de l'animation)` ; un seul `pump(durée)` ne démonte pas la fenêtre
 
 ## Lancer et vérifier

@@ -28,6 +28,10 @@ viser juste, et toujours faire valider.
 - Rédiger le prompt **en anglais** (meilleur rendu) : sujet, pose, style du
   projet, cadrage. Pour un asset à détourer, demander « isolated on a plain
   white background, no shadow, no text » et passer `--remove-bg`.
+- Géométrie précise (perspective, profondeur, élément à poser sur un décor
+  existant) : le texte seul ne la fixe pas. Dessiner un croquis à plat
+  (formes et couleurs unies, aux bonnes proportions), le passer en **premier**
+  `--ref`, avant les références de style, et demander de le suivre fidèlement.
 
 ### 2. Générer
 
