@@ -34,6 +34,11 @@ Moyens Flutter des règles de `rules/accessibilite.md` :
 
 - **Assets binaires** (images, polices, fichiers de `assets/`) : le hot reload et le hot restart ne relisent pas toujours le fichier (cache par chemin). Dès qu'une modification touche un asset binaire, me prévenir dans la même réponse qu'il faut **arrêter complètement l'app puis relancer `flutter run`**, avant que je teste.
 - **Vérifier sur le web** : `flutter run -d chrome --release`. En debug, le chargeur DDC demande des milliers de scripts à la fois : Chrome en refuse (`ERR_INSUFFICIENT_RESOURCES`), d'où des `Library not defined` et un `main()` qui plante, sans rapport avec le code ; une erreur absente de cette console ne prouve donc rien
+- **Vérification visuelle par l'agent** (calage, parcours d'écran) : la faire soi-même plutôt que de me demander des captures. Lancer `flutter run -d web-server --release --web-port <port libre>` en arrière-plan et ouvrir la page dans le navigateur d'aperçu partagé, au format téléphone (ex. Pixel 7) : je vois ce que l'agent fait.
+  - L'arbre d'accessibilité de Flutter web est vide : taper par coordonnées lues sur la capture.
+  - Release = pas de hot reload : arrêter et relancer le serveur après chaque modification. L'arrêt de la tâche ne tue pas toujours le `dartvm` qui tient le port : vérifier le port et arrêter le processus.
+  - Pour arriver directement sur l'écran à vérifier : un `--dart-define` temporaire lu dans `main()`, retiré avant le commit.
+  - En fin de vérification : arrêter le serveur et fermer l'onglet.
 
 ## Git
 
