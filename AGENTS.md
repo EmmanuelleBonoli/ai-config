@@ -4,7 +4,7 @@
 - **OS** : Windows (terminal : Git Bash ou PowerShell)
   - Commandes que je dois lancer moi-même : compatibles avec Windows PowerShell 5.1, donc sans `&&` (préférer `git -C <dossier> …` ou deux commandes séparées)
   - Jamais de `sed -i` : sous Git Bash il réécrit tout le fichier en LF (diff « fichier entier »). Utiliser l'outil d'édition de l'agent, ou `perl -pi -e` pour un remplacement sur plusieurs fichiers, puis contrôler `git diff --stat`. Un `\n` inséré par perl reste LF dans un fichier CRLF (fins de ligne mixtes) : écrire `\r\n`, ou passer par Python en convertissant explicitement
-  - Vérifier les fins de ligne avec `git ls-files --eol <fichier>`, jamais avec `grep $'\r$'` (résultats faux sous Git Bash)
+  - Vérifier les fins de ligne avec `git ls-files --eol <fichier>`, jamais avec `grep $'\r$'` ni `grep -c $'\r'` (résultats faux sous Git Bash). Fichier non suivi (`git ls-files` ne l'affiche pas) : compter en Python, `'\r\n' in open(p, encoding='utf-8', newline='').read()`
   - Script Python qui édite un fichier : toujours `open(..., encoding='utf-8', newline='')`. Sans `encoding`, Python lit et écrit en cp1252 sous Windows et corrompt les accents ajoutés
   - Script qui insère dans un fichier structuré (JSON de traductions…) : ne pas supposer l'indentation, la lire sur une ligne voisine ; elle diffère souvent d'un fichier à l'autre du même dossier
 - **Éditeur** : IntelliJ IDEA / WebStorm (terminal intégré Alt+F12)
