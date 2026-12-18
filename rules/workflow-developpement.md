@@ -165,6 +165,8 @@ Après la relecture :
 
 Après le commit.
 
+**Fichiers de travail** : supprimer ce que l'agent a créé pour la tâche hors du code commité (dossier `.scratch/<tâche>/` d'images intermédiaires, aperçus, scripts jetables, logs). Ne restent dans `.scratch/` que les tickets et documents encore utiles. Un document de propositions dont tout est fait : proposer de le supprimer, et de passer ce qui reste en ticket.
+
 **Ticket local** : proposer de noter dans le fichier du ticket son statut (fait, branche, hash du commit) et les décisions prises en cours de route.
 
 **Carte Trello** :
@@ -196,7 +198,8 @@ Pour les corrections triviales (bug mineur, typo, renommage, petite config) :
 3. Je relis le changement
 4. Je propose le commit
 5. Tu valides
-6. Bilan ai-config
+6. Je supprime mes fichiers de travail (voir Phase 6)
+7. Bilan ai-config
 ```
 
 Pas de plan complet, pas de découpage en étapes — aller droit au but. La relecture reste obligatoire.
