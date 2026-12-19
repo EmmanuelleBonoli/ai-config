@@ -121,6 +121,20 @@ class SplitTest(unittest.TestCase):
         colors = {color for _, color in images["a"].getcolors() if color[3] > 0}
         self.assertEqual(colors, {(200, 50, 50, 255)})
 
+    def test_doit_boucher_un_trou_avec_la_couleur_d_origine(self) -> None:
+        # Arrange : anneau opaque dont le centre a été rendu translucide et
+        # assombri par le détourage ; l'original y est blanc
+        original = Image.new("RGBA", (200, 100), (255, 255, 255, 255))
+        original.paste(Image.new("RGBA", (40, 40), (200, 50, 50, 255)), (10, 10))
+        original.paste(Image.new("RGBA", (10, 10), (255, 255, 255, 255)), (25, 25))
+        sheet = sheet_with([(10, 10, 40)], size=(200, 100))
+        sheet.paste(Image.new("RGBA", (10, 10), (60, 60, 60, 120)), (25, 25))
+        # Act
+        images, _ = ss.split_sheet(sheet, ss.Grid(2, 1), ["a", "-"],
+                                   fill_holes={"a"}, original=original)
+        # Assert
+        self.assertEqual(images["a"].getpixel((20, 20)), (255, 255, 255, 255))
+
     def test_doit_reduire_au_plus_grand_cote_demande(self) -> None:
         # Arrange
         sheet = Image.new("RGBA", (200, 100), (0, 0, 0, 0))

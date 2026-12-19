@@ -93,13 +93,15 @@ def parse_grid(text: str) -> Grid:
 def split_sheet(sheet: Image.Image, grid: Grid, names: list[str],
                 fill_holes: set[str] | None = None, max_side: int | None = None,
                 min_area_ratio: float = DEFAULT_MIN_AREA_RATIO,
+                original: Image.Image | None = None,
                 ) -> tuple[dict[str, Image.Image], list[str]]:
     """Découpe une planche déjà détourée (canal alpha) en une image par case nommée.
 
     Renvoie les images par nom et la liste des avertissements (débordement,
     case vide). Un élément est rattaché à la case qui contient son centre de
     masse, pas découpé au bord de la case : une icône qui dépasse un peu
-    reste entière.
+    reste entière. `original` (planche avant détourage) fournit la couleur
+    des zones bouchées par `fill_holes`.
     """
     if len(names) != grid.cell_count:
         raise SplitError(f"{len(names)} noms pour {grid.cell_count} cases.")
@@ -130,7 +132,8 @@ def split_sheet(sheet: Image.Image, grid: Grid, names: list[str],
         if not masks[cell].any():
             warnings.append(f"{name} : case vide")
             continue
-        images[name] = _extract(sheet, masks[cell], name in fill_holes, max_side)
+        images[name] = _extract(sheet, masks[cell], max_side,
+                                (original or sheet) if name in fill_holes else None)
     return images, warnings
 
 
@@ -140,16 +143,22 @@ def _area_inside(component: np.ndarray, box: tuple[int, int, int, int]) -> int:
     return int(component[top:bottom, left:right].sum())
 
 
-def _extract(sheet: Image.Image, mask: np.ndarray, fill_holes: bool,
-             max_side: int | None) -> Image.Image:
-    """Isole les éléments de `mask`, recadre sur eux et redimensionne."""
+def _extract(sheet: Image.Image, mask: np.ndarray, max_side: int | None,
+             fill_source: Image.Image | None) -> Image.Image:
+    """Isole les éléments de `mask`, recadre sur eux et redimensionne.
+
+    Avec `fill_source`, les zones enfermées sont rendues opaques avec ses
+    couleurs : celles de la planche détourée sont assombries par rembg (un
+    reflet blanc y devient gris foncé).
+    """
     image = sheet.copy()
     keep = Image.fromarray((mask * 255).astype(np.uint8), mode="L")
     # Efface les voisins qui débordent dans le rectangle de cette case.
     image.putalpha(Image.composite(sheet.getchannel("A"), Image.new("L", sheet.size, 0), keep))
-    image = image.crop(keep.getbbox())
-    if fill_holes:
-        opaque = image.copy()
+    box = keep.getbbox()
+    image = image.crop(box)
+    if fill_source is not None:
+        opaque = fill_source.crop(box).convert("RGBA")
         opaque.putalpha(255)
         image = Image.composite(opaque, image, gi._enclosed_mask(image))
     if max_side and max(image.size) > max_side:
@@ -201,12 +210,13 @@ def run(argv: list[str], remover: gi.Remover | None = None) -> dict[str, Any]:
         sheet = Image.open(args.sheet).convert("RGBA")
     except (OSError, UnidentifiedImageError) as error:
         raise SplitError(f"Planche illisible : {args.sheet} ({error})") from error
+    original = sheet
     if not args.no_remove_bg:
         cutout = (remover or gi._default_remover)(sheet.copy())
         sheet = gi._clean_alpha(cutout, sheet, fill_holes=False)
 
     images, warnings = split_sheet(sheet, grid, names, set(_split_names(args.fill_holes)),
-                                   args.max_side)
+                                   args.max_side, original=original)
     try:
         args.out_dir.mkdir(parents=True, exist_ok=True)
         for name, image in images.items():

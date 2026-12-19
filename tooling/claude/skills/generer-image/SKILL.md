@@ -87,7 +87,10 @@ python "C:/Users/ebono/Desktop/CodePerso/ai-config/tooling/claude/skills/generer
   --out-dir "<projet>/assets/images/icons" --max-side 512 [--fill-holes coin] [--force]
 ```
 
-  Un nom `-` ignore la case. Le résumé JSON liste les fichiers et les
+  Un nom `-` ignore la case ; si la liste commence par `-`, écrire
+  `--names=-,…` (sinon pris pour une option). `--fill-holes` pour les
+  reflets blancs devenus translucides, jamais pour une icône à vrai trou
+  (anse, panneau d'interdiction). Le résumé JSON liste les fichiers et les
   avertissements (case vide, icône qui déborde sur sa voisine) : relire les
   images concernées.
 - Une image ratée sur une planche validée : la régénérer seule, avec la
