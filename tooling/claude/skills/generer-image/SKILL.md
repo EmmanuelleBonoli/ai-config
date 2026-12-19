@@ -68,6 +68,31 @@ moyen sécurisé, jamais dans le chat, puis la poser au niveau utilisateur :
 (PowerShell). Les terminaux déjà ouverts ne la voient pas : la relire avec
 `[Environment]::GetEnvironmentVariable('GEMINI_API_KEY', 'User')`.
 
+### Plusieurs images d'un même style : une planche
+
+Plusieurs icônes ou objets d'une même série se génèrent **ensemble sur une
+planche** : un seul appel au lieu de N, et un style plus homogène.
+
+- Prompt : grille régulière (ex. « a 4x3 grid of separate icons »), une
+  image par case, centrée, grande marge entre les cases, fond blanc uni,
+  aucun texte ni numéro ; puis le contenu case par case, ligne par ligne
+  (« row 1, left: … »). `--aspect` à la forme de la grille, `--size 2K`
+  (une case de 3 × 3 en 2K fait environ 680 px).
+- Générer la planche **sans** `--remove-bg`, la montrer et la faire valider.
+- Découper avec `split_sheet.py` (même dossier) :
+
+```bash
+python "C:/Users/ebono/Desktop/CodePerso/ai-config/tooling/claude/skills/generer-image/split_sheet.py" \
+  --sheet planche.png --grid 4x3 --names heart,coin,-,star,... \
+  --out-dir "<projet>/assets/images/icons" --max-side 512 [--fill-holes coin] [--force]
+```
+
+  Un nom `-` ignore la case. Le résumé JSON liste les fichiers et les
+  avertissements (case vide, icône qui déborde sur sa voisine) : relire les
+  images concernées.
+- Une image ratée sur une planche validée : la régénérer seule, avec la
+  planche en `--ref`, plutôt que de refaire la planche.
+
 ### 3. Montrer et faire valider
 
 - Lire l'image générée pour la vérifier soi-même (style, détourage propre,
