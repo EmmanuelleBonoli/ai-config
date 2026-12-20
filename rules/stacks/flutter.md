@@ -39,6 +39,7 @@ Moyens Flutter des règles de `rules/accessibilite.md` :
   - Release = pas de hot reload : arrêter et relancer le serveur après chaque modification. L'arrêt de la tâche ne tue pas toujours le `dartvm` qui tient le port : vérifier le port et arrêter le processus.
   - Pour arriver directement sur l'écran à vérifier : un `--dart-define` temporaire lu dans `main()`, retiré avant le commit.
   - En fin de vérification : arrêter le serveur et fermer l'onglet.
+- **APK Android release** : avant de le diffuser, l'installer sur un émulateur (`adb install -r`) et lancer l'app. La réduction R8, active seulement en release, casse parfois une dépendance native au démarrage, alors que `flutter run` en debug et `flutter test` passent. Crash : lire `adb logcat -d -b crash`, puis `build/app/outputs/mapping/release/usage.txt` (ce que R8 a supprimé). Correctif : une règle `-keep` dans `android/app/proguard-rules.pro`, que Flutter lit automatiquement
 
 ## Git
 
