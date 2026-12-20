@@ -78,6 +78,11 @@ planche** : un seul appel au lieu de N, et un style plus homogène.
   aucun texte ni numéro ; puis le contenu case par case, ligne par ligne
   (« row 1, left: … »). `--aspect` à la forme de la grille, `--size 2K`
   (une case de 3 × 3 en 2K fait environ 680 px).
+- Proposer **deux variantes** de planche (prompts différents : formes,
+  couleurs, volume), pas une seule : l'utilisatrice veut choisir, image par
+  image si besoin (« le cœur de a, la pièce de b »). Viser un rendu vif
+  (contour épais, volume, couleurs franches) : une version pâle et plate,
+  même dans le bon style, paraît fade.
 - Générer la planche **sans** `--remove-bg`, la montrer et la faire valider.
 - Découper avec `split_sheet.py` (même dossier) :
 
